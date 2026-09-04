@@ -7,20 +7,20 @@
     "client"
   ],
   "scripts": {
-    "dev": "concurrently --kill-others-on-fail --names server,client \"npm run dev -w server\" \"npm run dev -w client\"",
-    "dev:lan": "concurrently --kill-others-on-fail --names server,client \"npm run dev -w server\" \"npm run dev -w client -- --host\"",
-    "test": "npm run test -w server && npm run test -w client --if-present",
-    "build": "npm run build -w server && npm run build -w client",
-    "build:server": "npm run build -w server",
-    "test:migrations": "npm run test:migrations -w server",
-    "desktop:dev": "npm run build -w client && npm --prefix desktop run dev",
-    "desktop:dist": "npm run build -w client && npm --prefix desktop run dist",
-    "desktop:dist:win": "npm run build -w client && npm --prefix desktop run dist:win",
-    "db:migration:up": "npm run db:migration:up -w server",
-    "db:migration:down": "npm run db:migration:down -w server",
-    "db:migration:fresh": "npm run db:migration:fresh -w server",
-    "db:migration:status": "npm run db:migration:status -w server",
-    "db:migration:create": "npm run db:migration:create -w server"
+    "dev": "concurrently --kill-others-on-fail --names server,client \"bun run --cwd server dev\" \"bun run --cwd client dev\"",
+    "dev:lan": "concurrently --kill-others-on-fail --names server,client \"bun run --cwd server dev\" \"bun run --cwd client dev -- --host\"",
+    "test": "bun run --cwd server test && bun run --cwd client test",
+    "build": "bun run --cwd server build && bun run --cwd client build",
+    "build:server": "bun run --cwd server build",
+    "test:migrations": "bun run --cwd server test:migrations",
+    "desktop:dev": "bun run --cwd client build && bun run --cwd desktop dev",
+    "desktop:dist": "bun run --cwd client build && bun run --cwd desktop dist",
+    "desktop:dist:win": "bun run --cwd client build && bun run --cwd desktop dist:win",
+    "db:migration:up": "bun run --cwd server db:migration:up",
+    "db:migration:down": "bun run --cwd server db:migration:down",
+    "db:migration:fresh": "bun run --cwd server db:migration:fresh",
+    "db:migration:status": "bun run --cwd server db:migration:status",
+    "db:migration:create": "bun run --cwd server db:migration:create"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
