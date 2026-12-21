@@ -1,6 +1,10 @@
 services:
   freellmapi:
-    image: ghcr.io/tashfeenahmed/freellmapi:latest
+    # Alexandria : image figée par son empreinte (v0.13.7, révision amont 1980a20, celle qui tourne depuis
+    # 2026-10-11) ; jamais « latest », jamais de téléchargement implicite : changer de version = relire, puis
+    # changer cette ligne.
+    image: ghcr.io/tashfeenahmed/freellmapi@sha256:b01255a09ea64c21fc4142a18541ecb91fda9bbe0934c5c4b7a2cde341bf7285
+    pull_policy: never
     build:
       context: .
       dockerfile: Dockerfile
