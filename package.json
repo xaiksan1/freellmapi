@@ -1,21 +1,25 @@
 {
-  "name": "freellmapi",
+  "name": "@freellmapi/monorepo",
   "private": true,
   "workspaces": [
     "shared",
     "server",
-    "client"
+    "client",
+    "cli"
   ],
   "scripts": {
     "dev": "concurrently --kill-others-on-fail --names server,client \"bun run --cwd server dev\" \"bun run --cwd client dev\"",
     "dev:lan": "concurrently --kill-others-on-fail --names server,client \"bun run --cwd server dev\" \"bun run --cwd client dev -- --host\"",
-    "test": "bun run --cwd server test && bun run --cwd client test",
-    "build": "bun run --cwd server build && bun run --cwd client build",
+    "test": "bun run test:bootstrap && bun run test:hooks && bun run --cwd server test && bun run --cwd cli test && bun run --cwd client test",
+    "test:bootstrap": "node --test scripts/dev-bootstrap.test.mjs",
+    "test:hooks": "node --test .claude/hooks/contributing-check.test.mjs",
+    "build": "bun run --cwd server build && bun run --cwd cli build && bun run --cwd client build",
     "build:server": "bun run --cwd server build",
     "test:migrations": "bun run --cwd server test:migrations",
     "desktop:dev": "bun run --cwd client build && bun run --cwd desktop dev",
     "desktop:dist": "bun run --cwd client build && bun run --cwd desktop dist",
     "desktop:dist:win": "bun run --cwd client build && bun run --cwd desktop dist:win",
+    "desktop:dist:linux": "bun run --cwd client build && bun run --cwd desktop dist:linux",
     "db:migration:up": "bun run --cwd server db:migration:up",
     "db:migration:down": "bun run --cwd server db:migration:down",
     "db:migration:fresh": "bun run --cwd server db:migration:fresh",
@@ -23,7 +27,8 @@
     "db:migration:create": "bun run --cwd server db:migration:create"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.1.2",
+    "jsdom": "^27.4.0"
   },
   "engines": {
     "node": ">=20.18.0 <25.0.0",
