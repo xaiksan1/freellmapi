@@ -12,7 +12,9 @@ services:
     # Bound to localhost by default — FreeLLMAPI is single-user and must not be
     # exposed to the internet. Set HOST_BIND=0.0.0.0 to reach it from your LAN.
     ports:
-      - "${HOST_BIND:-127.0.0.1}:${PORT:-3001}:3001"
+      # Alexandria : le port hôte vient de la source unique (« freellmapi » dans EXTERNES de ADAM/ecosystem.config.js),
+      # posé par ../freellmapi.sh ; aucun port hôte dans ce fichier ni dans .env.
+      - "${HOST_BIND:-127.0.0.1}:${FREELLMAPI_PORT:?lancer par ADAM/CORPUS/vinz/freellmapi.sh}:3001"
     volumes:
       - freellmapi-data:/app/server/data
     # Makes `host.docker.internal` resolve to the host from inside the
